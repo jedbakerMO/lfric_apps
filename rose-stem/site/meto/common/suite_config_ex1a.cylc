@@ -25,7 +25,22 @@ module load cpe/23.05
 module switch cce cce/15.0.0
 module load cray-mpich/8.1.27
 module load lfric-cray/15.0.0/3.3 || true
+module swap libfabric libfabric/1.15.2.0
 ''' %}
+
+{% if site_vars.host_ex_sp == "7" %}
+{% if site_vars.host_ex_container == "false" %}
+{% set ex1a_compiler_cce =  '''
+module switch PrgEnv-cray PrgEnv-cray/8.4.0
+module load cpe/23.05
+module switch cce cce/15.0.0
+module load cray-mpich/8.1.27
+module load lfric-cray/15.0.0/3.3 || true
+module swap libfabric libfabric/1.15.2.0
+''' %}
+{% endif %}
+{% endif %}
+
 
 {% set ex1a_oasis = '''
 module load xios/2.2701-oasis oasis || true
@@ -76,7 +91,7 @@ module load GC6-PrgEnv_ngarch/2026-10-ngarch-cpe23.05-mpich8.1.27/ngarch_wp2_oas
             USE_TIMING_WRAPPER=true
         [[[directives]]]
             -l tmpsize=12GB
-            {% if site_vars.host_ex_sp == "7" %}
+            {% if site_vars.host_ex_container == "true" %}
             -S = /data/users/michele.guidolin/mo-containers/bin/mo-container-pbs-shell
             -v MO_CONTAINER=sles15-sp4-sb/v2.7
             {% endif %}
@@ -94,7 +109,7 @@ module load GC6-PrgEnv_ngarch/2026-10-ngarch-cpe23.05-mpich8.1.27/ngarch_wp2_oas
             TARGET_PLATFORM = 'meto-ex1a'
             RUN_METHOD = 'mpiexec'
         [[[directives]]]
-        {% if site_vars.host_ex_sp == "7" %}
+        {% if site_vars.host_ex_container == "true" %}
             -S = /data/users/michele.guidolin/mo-containers/bin/mo-container-pbs-shell
             -v MO_CONTAINER=sles15-sp4-sb/v2.7
         {% endif %}
