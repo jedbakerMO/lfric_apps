@@ -5,7 +5,7 @@
 {# ########################################################################### #}
 {% do LOG.debug("Entered site/meto/macros/macros_ex1a.cylc") %}
 
-{% set module_base = "module use /home/users/lfricadmin/lmod ; module load lfric-arch/" %}
+{% set module_base = "module use /home/users/lfricadmin/lmod" %}
 {% set genoa_cores_per_node = 192 %}
 {% set genoa_socket_per_node = 2 %}
 {% set milan_cores_per_node = 128 %}
@@ -98,14 +98,14 @@
 
         [[[environment]]]
             HYPERTHREADS    = 1
-            CORES_PER_NODE  = 192
+            CORES_PER_NODE  = {{ex1a_cores_per_node}}
             NUMA_REGIONS_PER_NODE = 2
 
         [[[directives]]]
     {% if site_vars["ex_trustzone"] == "collab" %}
             -q=collab
     {% else %}
-            -q=normal
+            -q=M7459804
     {% endif %}
     {% if tmpsize %}
         {{ set_memory(tmpsize, directive="tmpsize") }}
@@ -127,7 +127,7 @@
     {% if site_vars["ex_trustzone"] == "collab" %}
             -q=collabshared
     {% else %}
-            -q=shared
+            -q=M7352929
     {% endif %}
     {% if tmpsize %}
         {{ set_memory(tmpsize, directive="tmpsize") }}

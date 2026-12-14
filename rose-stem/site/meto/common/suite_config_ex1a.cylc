@@ -63,6 +63,7 @@ module load GC6-PrgEnv_ngarch/2026-10-ngarch-cpe23.05-mpich8.1.27/ngarch_wp2_oas
             LUSTRE_FILESYSTEM = true
             ROSE_LAUNCHER = 'mpiexec'
             OMP_STACKSIZE=1g
+            FI_CXI_RX_MATCH_MODE = hybrid
 
     [[EX1A_WEIGHTS]]
         inherit = EX1A_BASE
@@ -72,14 +73,12 @@ module load GC6-PrgEnv_ngarch/2026-10-ngarch-cpe23.05-mpich8.1.27/ngarch_wp2_oas
             TRANSMUTE_INCLUDE_METHOD = specify_include
             PSYCLONE_MODE=server
         [[[environment]]]
-            USE_VERNIER = true
             USE_TIMING_WRAPPER=true
         [[[directives]]]
             -l tmpsize=12GB
             {% if site_vars.host_ex_sp == "7" %}
             -S = /data/users/michele.guidolin/mo-containers/bin/mo-container-pbs-shell
             -v MO_CONTAINER=sles15-sp4-sb/v2.7
-            -q = M7352929
             {% endif %}
 
     [[EX1A_RUN]]
@@ -94,12 +93,10 @@ module load GC6-PrgEnv_ngarch/2026-10-ngarch-cpe23.05-mpich8.1.27/ngarch_wp2_oas
 {% endif %}
             TARGET_PLATFORM = 'meto-ex1a'
             RUN_METHOD = 'mpiexec'
-            VERNIER_OUTPUT_MODE = 'single'
-        {% if site_vars.host_ex_sp == "7" %}
         [[[directives]]]
+        {% if site_vars.host_ex_sp == "7" %}
             -S = /data/users/michele.guidolin/mo-containers/bin/mo-container-pbs-shell
             -v MO_CONTAINER=sles15-sp4-sb/v2.7
-            -q = M7352929
         {% endif %}
 
     [[EX1A_GNU]]
