@@ -602,11 +602,9 @@
         "mpi_parts_xios" : 192,
         "log_level": "info",
         "log_to_rank_zero_only": ".true.",
-        "memory_plot_ex": true,
         "xios_info_level": 1,
-        "xios_print_file": ".true.",
+        "xios_print_file": ".false.",
         "xios_min_buffer_size": 10485760,
-        "plot_str": "plot_map.py $NODAL_DATA_DIR/lfric_diagnostics.nc  $PLOT_DIR",
     }) %}
 
 
