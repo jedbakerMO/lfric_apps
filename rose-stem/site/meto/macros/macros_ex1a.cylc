@@ -107,6 +107,7 @@
     {% else %}
         {% if site_vars.host_ex_sp == "7" %}
             -q=M7459804
+            -l coretype=milan
         {% else %}
             -q=normal
         {% endif %}
@@ -183,8 +184,8 @@
     {% endif %}
 
     {% if use_normal %}
-        {# Running on Genoa is the normal queue default #}
-        {% if "milan" in family_name|lower %}
+        {# The SP7 normal reservation requires Milan, including for mesh tasks. #}
+        {% if "milan" in family_name|lower or (site_vars.host_ex_sp == "7" and site_vars["ex_trustzone"] != "collab") %}
             {% set platform = "milan" %}
         {% else %}
             {% set platform = "genoa" %}

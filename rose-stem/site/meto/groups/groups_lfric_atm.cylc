@@ -121,6 +121,14 @@
 {# EX1A Test Groups #}
 {# ###################################################################### #}
 {% do site_groups.update({
+    "checksum_64bit": [
+        "lfric_atm_nwp_gal10-C12_ex1a_cce_fast-debug-64bit",
+        "lfric_atm_nwp_gal10-chebyshev-C12_ex1a_cce_fast-debug-64bit",
+        "lfric_atm_nwp_gal10-tr_bdf2-C12_ex1a_cce_fast-debug-64bit",
+        "lfric_atm_nwp_gal10-C48_MG_ex1a_cce_fast-debug-64bit",
+        "lfric_atm_nwp_gal10_coarse_aero-C48_MG_ex1a_cce_fast-debug-64bit",
+        "lfric_atm_clim_gal10-C12_ex1a_cce_fast-debug-64bit",
+    ],
     "lfric_atm_nwp_ex1a_developer": [
         "lfric_atm_nwp_gal10-chebyshev-C12_ex1a_cce_fast-debug-32bit",
         "lfric_atm_nwp_gal10-C12_ex1a_cce_fast-debug-32bit",
