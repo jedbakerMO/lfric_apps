@@ -59,20 +59,18 @@
 
 {% do site_vars.update({"remote_init_family": {"ex1a": "EX1A_REMOTE_INIT"} }) %}
 
-{% do site_vars.update({"host_ex_sp" : "4"}) %}
-{% do site_vars.update({"host_ex_container": "false"}) %}
+{% do site_vars.update({"host_ex_sp": "4"}) %}
+{% do site_vars.update({"host_ex_container": false}) %}
 
 {# Choose EX Host - default to random ab or cd #}
 {% if site_vars["ex_trustzone"] == "collab" %}
     {% do site_vars.update({"host_ex" : "ex"}) %}
 {% elif USE_EXZ is defined and USE_EXZ %}
-    {% do site_vars.update({"host_ex" : "exz"})%}
+    {% do site_vars.update({"host_ex" : "exz"}) %}
     {% if USE_SP7 is defined and USE_SP7 %}
-        {% do site_vars.update({"host_ex_sp" : "7"}) %}
-    {% endif %}
-    {% if USE_CONTAINER is defined and USE_CONTAINER %}
-        {% if USE_SP7 is defined and USE_SP7 %}
-            {% do site_vars.update({"host_ex_container": "true"}) %}
+        {% do site_vars.update({"host_ex_sp": "7"}) %}
+        {% if USE_CONTAINER is defined and USE_CONTAINER %}
+            {% do site_vars.update({"host_ex_container": true}) %}
         {% endif %}
     {% endif %}
 {% elif USE_EXAB is defined and USE_EXAB %}
@@ -89,14 +87,6 @@
     {% endif %}
 {% endif %}
 {% do LOG.info("Host EX: " + site_vars.host_ex) %}
-
-{# Cylc platform for EX jobs - normally the same as the EX host #}
-{% if site_vars["host_ex"] == "exz" and USE_EXZ_NEW_IMAGE is defined and USE_EXZ_NEW_IMAGE %}
-    {% do site_vars.update({"platform_ex": "exz-new-image"}) %}
-{% else %}
-    {% do site_vars.update({"platform_ex": site_vars.host_ex}) %}
-{% endif %}
-{% do LOG.info("Platform EX: " + site_vars.platform_ex) %}
 
 {% do site_vars.update({"lfricinputs_kgo_base": "$UMDIR/standard_jobs/lfricinputs/kgo"}) %}
 

@@ -31,14 +31,18 @@
     {% if platform == "genoa" %}
         {% set ex1a_cores_per_node = genoa_cores_per_node %}
         {% set ex1a_socket_per_node = genoa_socket_per_node %}
-        {% set ex1a_module = module_base %}
     {% else %}
         {% set ex1a_cores_per_node = milan_cores_per_node %}
         {% set ex1a_socket_per_node = milan_socket_per_node %}
-        {% set ex1a_module = module_base %}
     {% endif %}
 
-    # Load the hardware specific module
+    {% if site_vars.host_ex == "exz" %}
+        {% set ex1a_module = module_base %}
+    {% else %}
+        {% set ex1a_module = module_base~" ; module load lfric-arch/"~platform %}
+    {% endif %}
+
+    # Set up the hardware-specific module environment
     env-script = {{ ex1a_module }}
 
     {# The depth setting, padded or otherwise, is tied to threads #}
@@ -104,13 +108,10 @@
         [[[directives]]]
     {% if site_vars["ex_trustzone"] == "collab" %}
             -q=collab
-    {% else %}
-        {% if site_vars.host_ex_sp == "7" %}
+    {% elif site_vars.host_ex_sp == "7" %}
             -q=M7459804
-            -l coretype=milan
-        {% else %}
+    {% else %}
             -q=normal
-        {% endif %}
     {% endif %}
     {% if tmpsize %}
         {{ set_memory(tmpsize, directive="tmpsize") }}
@@ -131,12 +132,10 @@
         [[[directives]]]
     {% if site_vars["ex_trustzone"] == "collab" %}
             -q=collabshared
-    {% else %}
-        {% if site_vars.host_ex_sp == "7" %}
+    {% elif site_vars.host_ex_sp == "7" %}
             -q=M7352929
-        {% else %}
+    {% else %}
             -q=shared
-        {% endif %}
     {% endif %}
     {% if tmpsize %}
         {{ set_memory(tmpsize, directive="tmpsize") }}
@@ -184,8 +183,8 @@
     {% endif %}
 
     {% if use_normal %}
-        {# The SP7 normal reservation requires Milan, including for mesh tasks. #}
-        {% if "milan" in family_name|lower or (site_vars.host_ex_sp == "7" and site_vars["ex_trustzone"] != "collab") %}
+        {# The SP7 reservation is on Milan, including for mesh tasks. #}
+        {% if "milan" in family_name|lower or site_vars.host_ex_sp == "7" %}
             {% set platform = "milan" %}
         {% else %}
             {% set platform = "genoa" %}

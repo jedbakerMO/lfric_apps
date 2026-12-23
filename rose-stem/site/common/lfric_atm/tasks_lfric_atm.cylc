@@ -597,14 +597,16 @@
         "DT": 240,
         "tsteps": 120,
         "wallclock": 15,
-        "mpi_parts": 9408,
-        "xios_nodes": 8,
-        "mpi_parts_xios" : 192,
+        "mpi_parts": 4704,
+        "xios_nodes": 5,
+        "mpi_parts_xios" : 147,
         "log_level": "info",
         "log_to_rank_zero_only": ".true.",
+        "memory_plot_ex": true,
         "xios_info_level": 1,
-        "xios_print_file": ".false.",
+        "xios_print_file": ".true.",
         "xios_min_buffer_size": 10485760,
+        "plot_str": "plot_map.py $NODAL_DATA_DIR/lfric_diagnostics.nc  $PLOT_DIR",
     }) %}
 
 
